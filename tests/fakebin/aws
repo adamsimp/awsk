@@ -1,0 +1,17 @@
+#!/bin/sh
+# Test stub for the AWS CLI. Canned `aws sso` output. `sso login` writes a
+# token into $HOME/.aws/sso/cache, as the real CLI does after the browser
+# step. With AWS_STUB_LOG set, each command line is appended there so tests
+# can check that tokens never show up in arguments.
+[ -n "$AWS_STUB_LOG" ] && echo "$*" >> "$AWS_STUB_LOG"
+case "$2" in
+list-accounts) echo '{"accountList":[{"accountId":"123456789012","accountName":"example-prod"},{"accountId":"222222222222","accountName":"example-media"}]}';;
+list-account-roles) echo '{"roleList":[{"roleName":"AdministratorAccess"},{"roleName":"ReadOnlyAccess"}]}';;
+get-role-credentials)
+  echo '{"roleCredentials":{"accessKeyId":"AKIAFAKE","secretAccessKey":"sec'"'"'ret","sessionToken":"tok","expiration":4102444800000}}';;
+login)
+  mkdir -p "$HOME/.aws/sso/cache"
+  echo '{"startUrl":"https://example.awsapps.com/start","region":"us-east-1","accessToken":"tok-secret","expiresAt":"2099-01-01T00:00:00Z"}' \
+    > "$HOME/.aws/sso/cache/login.json"
+  echo "Successfully logged into Start URL";;
+esac

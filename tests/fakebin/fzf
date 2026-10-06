@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test stub for fzf: "press Enter" on the first candidate.
+head -n 1
